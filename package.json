@@ -21,7 +21,7 @@
     "@tailwindcss/postcss": "^4.3.5",
     "@vercel/analytics": "^2.0.1",
     "@vercel/speed-insights": "^2.1.1",
-    "cross-spawn": "7.0.6",
+    "cross-spawn": "7.1.2",
     "handlebars": "^4.7.10",
     "js-cookie": "3.0.8",
     "lucide-react": "1.83.0",
