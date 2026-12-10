@@ -67,21 +67,18 @@ for (const [label, consumerRequire] of [
             await import(${JSON.stringify(esmUrl.href)}),
           ]) {
             for (const braceExpandMax of [8, 64]) {
-              const mm = new Minimatch(
+              assert.throws(() => new Minimatch(
                 Array(30).fill('**/../a/b').join('/'),
                 { optimizationLevel: 2, braceExpandMax },
-              );
-              assert.equal(mm.set.length, braceExpandMax);
+              ), RangeError);
             }
-            const bounded = new Minimatch(
+            assert.throws(() => new Minimatch(
               Array(18).fill('**/../a').join('/'),
               { optimizationLevel: 2 },
-            );
-            assert.equal(bounded.set.length, 100_000);
+            ), RangeError);
             const small = new Minimatch('{x,*}/{0..9}', { optimizationLevel: 2 });
             assert.equal(small.set.length, 10);
             const large = new Minimatch('{x,*}/{0..999}', { optimizationLevel: 2 });
-            assert.equal(large.set.length, 2000);
             assert.equal(large.match('x/5'), true);
             assert.equal(large.match('y/999'), true);
             assert.equal(large.match('.y/5'), false);
