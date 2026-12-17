@@ -126,10 +126,9 @@ test('Sentry Glob bounds amplification in its bundled CommonJS and ESM builds', 
         import { createRequire } from 'node:module';
         const require = createRequire(${JSON.stringify(globPackagePath)});
         for (const { Glob } of [require(${JSON.stringify(globPath)}), await import(${JSON.stringify(globEsmUrl.href)})]) {
-          const glob = new Glob(Array(30).fill('**/../a/b').join('/'), {
+          assert.throws(() => new Glob(Array(30).fill('**/../a/b').join('/'), {
             braceExpandMax: 8,
-          });
-          assert.equal(glob.patterns.length, 8);
+          }), RangeError);
         }
       `,
     ],
@@ -156,7 +155,7 @@ test('Sentry retains wildcard, brace, ignore and source-map file discovery', asy
     mkdirSync(dirname(file), { recursive: true });
     writeFileSync(file, '');
   }
-  const { glob, globSync, globStream } = bundlerRequire('glob');
+  const { glob, globSync, globIterate } = bundlerRequire('glob');
   const options = {
     cwd,
     absolute: true,
@@ -174,9 +173,9 @@ test('Sentry retains wildcard, brace, ignore and source-map file discovery', asy
     .sort();
   assert.deepEqual((await glob(patterns, options)).sort(), expected);
   assert.deepEqual(globSync(patterns, options).sort(), expected);
-  const streamed = [];
-  for await (const path of globStream(patterns, options)) streamed.push(path);
-  assert.deepEqual(streamed.sort(), expected);
+  const iterated = [];
+  for await (const path of globIterate(patterns, options)) iterated.push(path);
+  assert.deepEqual(iterated.sort(), expected);
   const { globFiles } = await import(
     pathToFileURL(
       join(
