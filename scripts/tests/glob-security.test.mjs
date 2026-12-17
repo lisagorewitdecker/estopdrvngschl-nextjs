@@ -10,7 +10,7 @@ const sentryRequire = createRequire(require.resolve('@sentry/nextjs'));
 const bundlerRequire = createRequire(
   sentryRequire.resolve('@sentry/bundler-plugins/core'),
 );
-const { glob, globSync, globStream, globStreamSync } = bundlerRequire('glob');
+const { glob, globSync, globIterate, globIterateSync } = bundlerRequire('glob');
 
 test('the lockfile excludes Glob versions affected by GHSA-3g3m-2fjr-6pw4', () => {
   const lockfile = JSON.parse(
@@ -42,7 +42,7 @@ function fixture(t) {
   return cwd;
 }
 
-for (const mode of ['promise', 'stream']) {
+for (const mode of ['promise', 'iterator']) {
   for (const cancellation of ['abort', 'timeout']) {
     test(`Glob ${mode} stops directory reads after ${cancellation}`, {
       timeout: 5000,
@@ -81,7 +81,7 @@ for (const mode of ['promise', 'stream']) {
         if (mode === 'promise') {
           await glob('**', options);
         } else {
-          for await (const entry of globStream('**', options)) {
+          for await (const entry of globIterate('**', options)) {
             assert.ok(entry);
           }
         }
@@ -114,14 +114,14 @@ for (const mode of ['promise', 'stream']) {
     await assert.rejects(async () => {
       if (mode === 'promise') await glob('**', options);
       else {
-        for await (const entry of globStream('**', options)) assert.ok(entry);
+        for await (const entry of globIterate('**', options)) assert.ok(entry);
       }
     }, (error) => error === reason);
     assert.equal(reads, 0);
   });
 }
 
-for (const mode of ['sync', 'sync stream']) {
+for (const mode of ['sync', 'sync iterator']) {
   test(`Glob ${mode} stops directory reads after cancellation`, {
     timeout: 5000,
   }, async (t) => {
@@ -144,29 +144,27 @@ for (const mode of ['sync', 'sync stream']) {
     if (mode === 'sync') {
       assert.throws(() => globSync('**', options), (error) => error === reason);
     } else {
-      const error = await new Promise((resolve) => {
-        const stream = globStreamSync('**', options);
-        stream.on('error', resolve);
-        stream.resume();
-      });
-      assert.equal(error, reason);
+      assert.throws(
+        () => [...globIterateSync('**', options)],
+        (error) => error === reason,
+      );
     }
     assert.equal(reads, 1);
   });
 }
 
-test('Glob preserves ordinary promise, sync and streaming traversal', async (t) => {
+test('Glob preserves ordinary promise, sync and iterator traversal', async (t) => {
   const cwd = fixture(t);
   const options = { cwd, nodir: true };
   const expected = globSync('**/*.txt', options).sort();
   assert.equal(expected.length, 16);
   assert.deepEqual((await glob('**/*.txt', options)).sort(), expected);
-  for (const stream of [
-    globStream('**/*.txt', options),
-    globStreamSync('**/*.txt', options),
+  for (const iterator of [
+    globIterate('**/*.txt', options),
+    globIterateSync('**/*.txt', options),
   ]) {
     const entries = [];
-    for await (const entry of stream) entries.push(entry);
+    for await (const entry of iterator) entries.push(entry);
     assert.deepEqual(entries.sort(), expected);
   }
 });
