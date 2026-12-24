@@ -6,6 +6,7 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
+    "postinstall": "patch-package",
     "test:security": "node --test scripts/tests/minimatch-security.test.mjs scripts/tests/glob-security.test.mjs",
     "lint": "eslint ."
   },
@@ -26,7 +27,7 @@
     "js-cookie": "3.0.8",
     "lucide-react": "1.94.0",
     "next": "16.5.3",
-    "nextjs-google-analytics": "2.3.7",
+    "patch-package": "^8.0.1",
     "postcss": "^8.5.26",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
@@ -40,14 +41,13 @@
     "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",
     "autoprefixer": "^10.7.1",
-    "eslint": "^10.17.0",
+    "eslint": "^9.39.5",
     "eslint-config-next": "16.5.3",
-    "typescript": "^7.1.2"
+    "typescript": "~6.0.3"
   },
   "overrides": {
-    "glob": "15.0.5",
-    "minimatch@>=7.0.0 <11.0.1": "11.0.8",
-    "minimatch@^11.0.2": "11.0.8",
+    "minimatch@>=7.0.0 <11.0.1": "^11.0.22",
+    "minimatch@^11.0.2": "^11.0.22",
     "nth-check": "^2.0.1",
     "postcss": "^8.5.26",
     "underscore": "^1.13.8",

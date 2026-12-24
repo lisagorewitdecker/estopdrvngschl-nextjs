@@ -1,4 +1,3 @@
-import { Analytics } from "@vercel/analytics/next";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import {
     faChild,
@@ -68,10 +67,6 @@ const Home: NextPage<HomeProps> = ({ yearsOfExperience }) => {
             <Head>
                 <title>eStop Driving School, The Best Driving School of Novato in Marin County to Sonoma County, CA | Teaching Expert Driving in North Bay, South Bay — San Francisco | Instructor Has Over Four Decades of Experience</title>
                 <meta name="description" content="Award Winning | Teaching Driving Teenagers, Adults, & Seniors How to Drive Marin County & Since 1983" />
-                <meta name="googletagmanager" content="https://www.googletagmanager.com/gtag/js?id=GTM-52S8PDBJ"/>
-                <script async
-                        script-src="https://www.googleanalytics.com/gtag/js?id=GTM-52S8PDBJ">
-                </script>
                 <link rel="icon" href="/favicon.ico" />
                 <link
                     rel="apple-touch-icon"
@@ -296,7 +291,9 @@ const Home: NextPage<HomeProps> = ({ yearsOfExperience }) => {
                     </div>
                 </div>
                      </div>
-                <div
+                <button
+                    type="button"
+                    aria-label="Scroll to top"
                     className="fixed bottom-2 right-2"
                     onClick={() => onScrollToView("home")}
                 >
@@ -305,7 +302,7 @@ const Home: NextPage<HomeProps> = ({ yearsOfExperience }) => {
                         className="text-red-500"
                         style={{ width: 36, height: 36 }}
                     />
-                </div>
+                </button>
                 <div
                     className="flex py-5 bg-gray-200">
                     <div id="schedule"
@@ -405,7 +402,6 @@ const Home: NextPage<HomeProps> = ({ yearsOfExperience }) => {
                         SITE WEB DEV LISA GOREWIT-DECKER
                     </a>
                 </div>
-                <Analytics />
             </footer>
         </div>
     );

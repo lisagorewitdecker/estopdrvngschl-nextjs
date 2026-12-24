@@ -12,7 +12,7 @@ import {
   faUser,
 } from "@fortawesome/free-solid-svg-icons";
 import type { AppProps } from "next/app";
-import { GoogleAnalytics } from "nextjs-google-analytics";
+import { GoogleAnalytics } from "@next/third-parties/google";
 import { Analytics } from '@vercel/analytics/react';
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import "../styles/globals.css";
@@ -31,7 +31,9 @@ library.add(
 function MyApp({ Component, pageProps }: AppProps) {
    return (
     <>
-      <GoogleAnalytics trackPageViews />
+      {process.env.NEXT_PUBLIC_GA_ID && (
+        <GoogleAnalytics gaId={process.env.NEXT_PUBLIC_GA_ID} />
+      )}
       <Component {...pageProps} />
       <Analytics />
       <SpeedInsights />
