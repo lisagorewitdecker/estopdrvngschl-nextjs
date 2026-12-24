@@ -6,6 +6,8 @@
 
 # TESTING
 /coverage
+/.idea/
+*.tsbuildinfo
 
 #FOLDER
 /node_modules/|/bower_components/|/\.devtools|/\.git/|/\.sass-cache/|/\.hg/|/\.idea/|/\.svn/|/\.cache/|/\.project/|/\.DS_Store$|/\.Trashes$|/\.Spotlight-V100$|/\.AppleDouble$|/\.LSOverride$|/Icon$|/\._.*$
