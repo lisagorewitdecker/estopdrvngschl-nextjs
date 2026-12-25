@@ -52,5 +52,9 @@
     "postcss": "^8.5.26",
     "underscore": "^1.13.8",
     "@tootallnate/once": "^2.0.1"
+  },
+  "allowScripts": {
+    "fsevents@2.3.3": true,
+    "unrs-resolver@1.12.2": true
   }
 }
