@@ -19,7 +19,6 @@
     "@fortawesome/react-fontawesome": "^3.5.0",
     "@next/third-parties": "^16.5.3",
     "@sentry/nextjs": "^11.30.0",
-    "@sentry/nextjs": "^11.29.0",
     "@tailwindcss/postcss": "^4.3.5",
     "@vercel/analytics": "^2.0.1",
     "@vercel/speed-insights": "^2.1.1",
@@ -27,7 +26,6 @@
     "handlebars": "^4.7.10",
     "js-cookie": "3.0.8",
     "lucide-react": "^1.96.0",
-    "lucide-react": "1.96.0",
     "next": "16.5.3",
     "patch-package": "^8.0.1",
     "postcss": "^8.5.26",
@@ -36,9 +34,6 @@
     "serialize-javascript": "^7.1.7",
     "tailwindcss": "^4.3.3",
     "webpack": "^5.114.5"
-    "serialize-javascript": "^7.1.6",
-    "tailwindcss": "^4.3.3",
-    "webpack": "^5.114.4"
   },
   "devDependencies": {
     "@types/gtag.js": "^0.0.20",
