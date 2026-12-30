@@ -18,6 +18,11 @@ updates:
       - "dependencies"
       - "javascript"
     open-pull-requests-limit: 10
+    ignore:
+      - dependency-name: "typescript"
+        versions: [">=6.1.0"]
+      - dependency-name: "eslint"
+        versions: [">=10.0.0"]
     groups:
       npm-dependencies:
         patterns:
